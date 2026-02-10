@@ -1,0 +1,64 @@
+# mtcg-common-tests
+
+Shared test fixtures and utilities for MTCG microservices.
+
+## Installation
+
+```bash
+cd packages/mtcg-common-tests
+pip install -e ".[dev]"
+```
+
+## Usage
+
+### Card Data Builders
+
+```python
+from mtcg_common_tests import sample_scryfall_card, make_sample_card, CardBuilder
+
+# Get default sample card
+card = sample_scryfall_card()
+
+# Create card with custom name
+card = make_sample_card(name="Counterspell", set_code="mma", colors=["U"])
+
+# Use builder pattern
+card = (CardBuilder()
+        .named("Dark Ritual")
+        .from_set("uma")
+        .with_rarity("uncommon")
+        .with_colors(["B"])
+        .with_mana_cost("{B}")
+        .build())
+```
+
+### Event Envelope Builders
+
+```python
+from mtcg_common_tests import (
+    make_event_envelope,
+    make_ingest_accepted_event,
+    make_catalog_resolved_event,
+)
+
+# Custom event
+event = make_event_envelope(
+    "evt.test.v1",
+    {"test": "data"},
+    tenant_id="tenant-123"
+)
+
+# Predefined events
+ingest_event = make_ingest_accepted_event(raw_text="Lightning Bolt", quantity=4)
+resolved_event = make_catalog_resolved_event(raw_text="Lightning Bolt", quantity=4)
+```
+
+### Test UUIDs
+
+```python
+from mtcg_common_tests import test_uuid, test_tenant_id
+
+# Get deterministic test UUIDs
+uid = test_uuid()
+tenant_id = test_tenant_id()
+```
