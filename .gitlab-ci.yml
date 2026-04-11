@@ -1,0 +1,10 @@
+variables:
+  PACKAGE_NAME: mtcg-common-tests
+  PYTHON_VERSION: "3.11"
+  # Solo bff incluye mtcg-common-tests en su imagen (ver Dockerfile)
+  DOWNSTREAM_SERVICES: "bff"
+
+include:
+  - project: '$CI_PROJECT_NAMESPACE/ci-templates'
+    file: '/templates/package.yml'
+    ref: master
